@@ -1,0 +1,15 @@
+{
+  "name": "Color Fun",
+  "short_name": "Color Fun",
+  "description": "Coloring, colors, shapes, counting and spelling for little kids.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#ffe79a",
+  "theme_color": "#ffe79a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
