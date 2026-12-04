@@ -39,7 +39,7 @@ button:focus-visible{outline:4px solid #2f7be0;outline-offset:3px}
 #pad{inset:0;width:100%;height:100%}
 .pic .r{fill:#fff;stroke:var(--ink);stroke-width:6;stroke-linejoin:round;pointer-events:all;transition:fill .12s}
 .pic .ln{fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round;pointer-events:none}
-.sq{position:absolute}.sq>*{position:absolute;inset:0;width:100%;height:100%}
+.sq{position:absolute}.sq>*{position:absolute;inset:0;width:100%;height:100%}.sq>.pc{inset:auto;left:-50%;top:-50%;width:200%;height:200%}
 .sq canvas{pointer-events:none}
 .bar{display:flex;gap:8px;align-items:center;max-width:520px;width:100%;margin:0 auto}
 .tgl{display:flex;background:#fff;border-radius:26px;padding:4px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
@@ -62,13 +62,13 @@ button:focus-visible{outline:4px solid #2f7be0;outline-offset:3px}
 .sw.rain{background:conic-gradient(#ea3f3a,#ff8c1a,#ffd21f,#3cb94e,#2f7be0,#8b4fd8,#ff6eb4,#ea3f3a)}
 .sw.sel{transform:scale(1.12);outline:4px solid var(--ink);outline-offset:3px}
 /* home */
-#home{align-items:center;justify-content:center;gap:clamp(12px,3vh,24px)}
+#home{align-items:center;justify-content:safe center;overflow-y:auto;gap:clamp(12px,3vh,24px)}
 .logo{margin:0;font-size:clamp(44px,13vw,72px);line-height:1;font-weight:800;letter-spacing:1px;text-align:center}
 .logo span{display:inline-block;text-shadow:0 4px 0 rgba(0,0,0,.15)}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(100%,460px)}
 .card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;border-radius:30px;background:var(--c);color:#fff;
-  box-shadow:inset 0 -8px 0 rgba(0,0,0,.15),0 6px 0 rgba(0,0,0,.15);min-height:clamp(118px,21vh,180px)}
-.card:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;gap:16px;min-height:clamp(96px,15vh,130px)}
+  box-shadow:inset 0 -8px 0 rgba(0,0,0,.15),0 6px 0 rgba(0,0,0,.15);min-height:clamp(100px,16.5vh,170px)}
+.card:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;gap:16px;min-height:clamp(80px,12vh,120px)}
 .card:active{transform:translateY(4px)}
 .card svg{width:clamp(62px,10vh,96px);height:auto;flex:none;background:#fff;border-radius:22px;padding:6px}
 .card b{font-size:clamp(26px,7.5vw,40px);line-height:1.1;font-weight:800;text-shadow:0 3px 0 rgba(0,0,0,.18);white-space:nowrap}
@@ -132,6 +132,29 @@ button:focus-visible{outline:4px solid #2f7be0;outline-offset:3px}
 .no{animation:no .4s}
 @keyframes yay{0%,100%{transform:scale(1)}40%{transform:scale(1.18) rotate(-6deg)}70%{transform:scale(.95)}}
 @keyframes no{0%,100%{transform:none}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+/* race */
+.rl{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;max-width:560px;width:100%;margin:0 auto;padding-bottom:6px}
+.rbox{background:#fff;border-radius:24px;padding:12px;box-shadow:0 5px 0 rgba(0,0,0,.12)}
+.rbox h2{margin:0 0 8px;font-size:20px;line-height:1.2}
+.cars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cb{border-radius:16px;background:#f3eedf;padding:6px 4px;aspect-ratio:1.4}
+.cb svg{width:100%;height:100%;display:block}
+.topics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.topic{border-radius:16px;background:#f3eedf;height:70px;font-weight:800;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1}
+.topic b{font-size:22px;line-height:1.1}.topic svg{width:40px;height:22px}
+.spds{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.spd{height:56px;border-radius:16px;background:#f3eedf;font-weight:800;font-size:22px}
+.cb.sel,.topic.sel,.spd.sel{outline:4px solid var(--ink);outline-offset:2px;background:#fff5cc}
+.big{display:flex;align-items:center;justify-content:center;gap:12px;min-height:84px;border-radius:28px;background:var(--c);color:#fff;font-size:32px;font-weight:800;
+  box-shadow:inset 0 -8px 0 rgba(0,0,0,.15),0 6px 0 rgba(0,0,0,.15);padding:8px 16px}
+.big.sm{min-height:60px;font-size:22px;flex:1}
+.row{display:flex;gap:10px}
+#rstage{background:#7ccf5a}
+#rc{position:absolute;inset:0;width:100%;height:100%}
+#rq b{font-size:34px;line-height:1;margin-top:6px}
+.win{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(255,231,154,.94);z-index:3;padding:16px;text-align:center}
+.win.on{display:flex}.win>svg{width:min(46vw,190px);height:auto}
+.win>b{font-size:44px;line-height:1}.win .row{width:min(100%,420px)}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
 @media (prefers-reduced-motion:reduce){.yay,.no{animation:none}}
 @media (min-aspect-ratio:4/3){.cards{grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,1000px)}.card:last-child:nth-child(odd){grid-column:auto;flex-direction:column}}
@@ -161,6 +184,10 @@ button:focus-visible{outline:4px solid #2f7be0;outline-offset:3px}
     <button class="card" data-go="spell" data-say="Spell it!" style="--c:#8b4fd8" aria-label="Spell it">
       <svg viewBox="0 0 100 100" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="26" text-anchor="middle"><g stroke="#2b2b2b" stroke-width="3" fill="#fff"><rect x="4" y="34" width="28" height="32" rx="6"/><rect x="36" y="34" width="28" height="32" rx="6"/><rect x="68" y="34" width="28" height="32" rx="6"/></g><text x="18" y="61" fill="#ea3f3a">C</text><text x="50" y="61" fill="#3cb94e">A</text><text x="82" y="61" fill="#2f7be0">T</text></svg>
       <b>Spell</b>
+    </button>
+    <button class="card" data-go="race" data-say="Race!" style="--c:#2b2b2b" aria-label="Race">
+      <svg viewBox="0 0 120 80"><path d="M8 58V44q0-6 6-8l16-4 12-14q4-5 11-5h20q7 0 11 5l11 14 9 2q8 2 8 10v14q0 4-4 4H12q-4 0-4-4Z" fill="#ea3f3a" stroke="#2b2b2b" stroke-width="4" stroke-linejoin="round"/><path d="M44 32l9-11q2-2 5-2h8v13ZM72 32V19h8q3 0 5 3l7 10Z" fill="#cfeaff" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round"/><circle cx="30" cy="62" r="11" fill="#2b2b2b"/><circle cx="90" cy="62" r="11" fill="#2b2b2b"/><circle cx="30" cy="62" r="4" fill="#ddd"/><circle cx="90" cy="62" r="4" fill="#ddd"/></svg>
+      <b>Race</b>
     </button>
     <button class="card" data-go="tog" data-say="Paint together!" style="--c:#ff6eb4" aria-label="Paint together">
       <svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-width="8"><rect x="6" y="18" width="88" height="64" rx="10" fill="#fff" stroke="#2b2b2b" stroke-width="4"/><path d="M18 64c10-24 20-24 30-8" stroke="#2f7be0"/><path d="M52 34c10 20 20 24 32 8" stroke="#ea3f3a"/></svg>
@@ -273,6 +300,36 @@ button:focus-visible{outline:4px solid #2f7be0;outline-offset:3px}
   <div class="tvtag" id="tvtag"></div>
 </section>
 
+<section id="race" class="scr">
+  <div class="top">
+    <button class="rb home" aria-label="Home"><svg viewBox="0 0 32 32"><path d="M5 15 16 5l11 10M8 13v14h16V13"/></svg></button>
+    <div class="badge"><span>Race!</span></div>
+  </div>
+  <div class="rl">
+    <div class="rbox"><h2>Pick your car</h2><div class="cars" id="rcars"></div></div>
+    <div class="rbox"><h2>Drive through the…</h2><div class="topics" id="rtopics"></div></div>
+    <div class="rbox"><h2>Speed</h2><div class="spds" id="rspd"><button class="spd" data-s="1">Slow</button><button class="spd" data-s="0">Fast</button></div></div>
+    <button class="big" id="rGo" style="--c:#3cb94e">Go!</button>
+  </div>
+</section>
+
+<section id="rgo" class="scr">
+  <div class="top">
+    <button class="rb home" aria-label="Home"><svg viewBox="0 0 32 32"><path d="M5 15 16 5l11 10M8 13v14h16V13"/></svg></button>
+    <button class="prompt" id="rq" aria-label="Say it again">Ready…</button>
+    <button class="rb" id="horn" aria-label="Honk the horn"><svg viewBox="0 0 32 32"><path d="M4 13v6h5l9 7V6l-9 7ZM22 12q3 4 0 8M26 9q6 7 0 14"/></svg></button>
+  </div>
+  <div class="stars" id="rstars"></div>
+  <div class="stage" id="rstage">
+    <canvas id="rc"></canvas>
+    <div class="win" id="rwin">
+      <svg viewBox="0 0 100 100"><path d="M28 10h44v22c0 14-10 26-22 26S28 46 28 32Z" fill="#ffd21f" stroke="#2b2b2b" stroke-width="4" stroke-linejoin="round"/><path d="M28 18H14q0 18 16 20M72 18h14q0 18-16 20" fill="none" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/><path d="M44 58h12v14H44Z" fill="#ffd21f" stroke="#2b2b2b" stroke-width="4"/><rect x="30" y="72" width="40" height="14" rx="4" fill="#8b5a2b" stroke="#2b2b2b" stroke-width="4"/><path d="M50 20l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#fff"/></svg>
+      <b>You win!</b>
+      <div class="row"><button class="big sm" id="rAgain" style="--c:#3cb94e">Race again</button><button class="big sm" id="rNew" style="--c:#2f7be0">New car</button></div>
+    </div>
+  </div>
+</section>
+
 <canvas id="fx"></canvas>
 <script async src="peerjs.min.js"></script>
 
@@ -315,7 +372,7 @@ function tick(){fc.clearRect(0,0,fx.width,fx.height);const d=devicePixelRatio||1
 
 /* ---------- logo + navigation ---------- */
 $('#logo').innerHTML=[...'Color Fun!'].map((ch,i)=>ch===' '?' ':`<span style="color:${COLORS[i%8][1]}">${ch}</span>`).join('');
-function go(id){if(id!=='tpaint')tLeave();if(id==='tog')drawJoin();document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));
+function go(id){if(id!=='rgo')rStop();if(id==='race')rLobby();if(id!=='tpaint')tLeave();if(id==='tog')drawJoin();document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));
   if(id==='color')showPic(true);if(id==='find'){stars=0;drawStars();round()}if(id==='paint')sizePad();
   if(id==='count'){cStars=0;$('#cstars').innerHTML=starRow(0);cRound()}if(id==='spell'){sStars=0;$('#sstars').innerHTML=starRow(0);sRound()}}
 document.querySelectorAll('.card').forEach(b=>b.addEventListener('click',()=>{audio();pop();say(b.dataset.say);go(b.dataset.go)}));
@@ -415,7 +472,7 @@ const regs=()=>[...sq.querySelectorAll('.r')];
 function sizeSq(){const w=picEl.clientWidth,h=picEl.clientHeight,s=Math.max(0,Math.min(w,h)-24);
   Object.assign(sq.style,{width:s+'px',height:s+'px',left:(w-s)/2+'px',top:(h-s)/2+'px'})}
 const sqRO=new ResizeObserver(sizeSq);sqRO.observe(picEl);
-function paintCv(){if(!paints[pi]){const c=document.createElement('canvas');c.width=c.height=900;paints[pi]=c}return paints[pi]}
+const PW=1400;function paintCv(){if(!paints[pi]){const c=document.createElement('canvas');c.width=c.height=PW;c.className='pc';paints[pi]=c;const sv=sq.querySelector('svg');if(sv)sv.after(c)}return paints[pi]}
 /* line-art overlay: render the picture, turn white see-through, so outlines sit above drag paint */
 const lines={};
 function lineArt(i,cb){if(lines[i])return cb(lines[i]);const img=new Image();
@@ -425,7 +482,7 @@ function lineArt(i,cb){if(lines[i])return cb(lines[i]);const img=new Image();
     catch(e){x.clearRect(0,0,900,900)}lines[i]=c;cb(c)};
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)}
 function showPic(speak){const p=PICS[pi],me=pi;sq.replaceChildren();
-  sq.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 300 300">${p.svg}</svg>`);sq.append(paintCv());
+  sq.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 300 300">${p.svg}</svg>`);if(paints[pi])sq.append(paints[pi]);
   lineArt(me,c=>{if(pi===me&&!sq.contains(c))sq.append(c)});
   $('#lt').textContent=p.l;$('#wd').textContent=p.w;const f=fills[pi]||[];regs().forEach((r,i)=>{if(f[i])r.style.fill=f[i]});
   done=regs().every((r,i)=>f[i]&&f[i]!=='#ffffff');sizeSq();if(speak)say(`${p.l} is for ${p.w}!`)}
@@ -434,9 +491,9 @@ sq.addEventListener('pointerdown',e=>{if(drag)return;const r=e.target.closest('.
   if(!done&&rs.every((x,j)=>f[j]&&f[j]!=='#ffffff')){done=true;const w=PICS[pi].w;setTimeout(()=>{chime();confetti();say(`You colored the ${w}! Great job!`)},250)}});
 /* drag-to-color: paint on the canvas under the outlines */
 const dpens=new Map();let dhue=0;
-function dpt(e){const c=paints[pi],r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*900/r.width,y:(e.clientY-r.top)*900/r.height}}
+function dpt(e){const c=paintCv(),r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*PW/r.width,y:(e.clientY-r.top)*PW/r.height}}
 function dline(p,q){const x=paints[pi].getContext('2d');let c=cur[1];if(c==='rainbow'){dhue=(dhue+5)%360;c=`hsl(${dhue} 85% 58%)`}
-  x.strokeStyle=c;x.lineWidth=46;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x+.01,q.y);x.stroke()}
+  x.strokeStyle=c;x.lineWidth=36;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x+.01,q.y);x.stroke()}
 picEl.addEventListener('pointerdown',e=>{if(!drag)return;e.preventDefault();try{picEl.setPointerCapture(e.pointerId)}catch(_){}const p=dpt(e);dpens.set(e.pointerId,p);dline(p,p)});
 picEl.addEventListener('pointermove',e=>{const p=dpens.get(e.pointerId);if(!p)return;const q=dpt(e);dline(p,q);dpens.set(e.pointerId,q)});
 ['pointerup','pointercancel'].forEach(n=>picEl.addEventListener(n,e=>dpens.delete(e.pointerId)));
@@ -445,7 +502,7 @@ $('#mTap').addEventListener('click',()=>setMode(false));$('#mDrag').addEventList
 $('#prev').addEventListener('click',()=>{pi=(pi+PICS.length-1)%PICS.length;tone(400,300,.1);showPic(true)});
 $('#next').addEventListener('click',()=>{pi=(pi+1)%PICS.length;tone(300,400,.1);showPic(true)});
 $('#badge').addEventListener('click',()=>{const p=PICS[pi];say(`${p.l}! ${p.l} is for ${p.w}!`)});
-$('#wipe').addEventListener('click',()=>{delete fills[pi];if(paints[pi])paints[pi].getContext('2d').clearRect(0,0,900,900);tone(600,200,.25,'triangle',.2);showPic(false)});
+$('#wipe').addEventListener('click',()=>{delete fills[pi];if(paints[pi])paints[pi].getContext('2d').clearRect(0,0,PW,PW);tone(600,200,.25,'triangle',.2);showPic(false)});
 /* picture picker */
 function openPick(){$('#thumbs').innerHTML=PICS.map((p,i)=>`<button class="th${i===pi?' cur':''}" data-i="${i}" aria-label="${p.w}"><svg viewBox="0 0 300 300">${inst(p.svg,'t'+i)}</svg><b>${p.w}</b></button>`).join('');
   [...$('#thumbs').querySelectorAll('.th')].forEach((t,i)=>{const f=fills[i]||[];[...t.querySelectorAll('.r')].forEach((r,j)=>{if(f[j])r.style.fill=f[j]})});
@@ -597,6 +654,110 @@ function tdraw(p,q){let c=cur[1];if(c==='rainbow'){thue=(thue+4)%360;c=`hsl(${th
 tc.addEventListener('pointerdown',e=>{if(tvMode)return;e.preventDefault();try{tc.setPointerCapture(e.pointerId)}catch(_){}const p=tpt(e);tpens.set(e.pointerId,p);tdraw(p,p)});
 tc.addEventListener('pointermove',e=>{const p=tpens.get(e.pointerId);if(!p)return;const q=tpt(e);tdraw(p,q);tpens.set(e.pointerId,q)});
 ['pointerup','pointercancel'].forEach(n=>tc.addEventListener(n,e=>tpens.delete(e.pointerId)));
+
+/* ---------- race ---------- */
+const RCARS=[['red','#ea3f3a'],['orange','#ff8c1a'],['yellow','#ffd21f'],['green','#3cb94e'],['blue','#2f7be0'],['purple','#8b4fd8'],['pink','#ff6eb4'],['black','#3a3a3a']];
+const carSvg=c=>`<svg viewBox="0 0 120 80"><path d="M8 58V44q0-6 6-8l16-4 12-14q4-5 11-5h20q7 0 11 5l11 14 9 2q8 2 8 10v14q0 4-4 4H12q-4 0-4-4Z" fill="${c}" stroke="#2b2b2b" stroke-width="4" stroke-linejoin="round"/><path d="M44 32l9-11q2-2 5-2h8v13ZM72 32V19h8q3 0 5 3l7 10Z" fill="#cfeaff" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round"/><circle cx="30" cy="62" r="11" fill="#2b2b2b"/><circle cx="90" cy="62" r="11" fill="#2b2b2b"/><circle cx="30" cy="62" r="4" fill="#ddd"/><circle cx="90" cy="62" r="4" fill="#ddd"/></svg>`;
+const SHD={circle:'M50 6a44 44 0 1 1 0 88a44 44 0 1 1 0-88Z',square:'M10 10h80v80H10Z',triangle:'M50 6 95 90H5Z',star:'M'+st.join('L')+'Z',
+  heart:'M50 92C18 70 3 52 3 33 3 18 15 7 29 7c10 0 17 6 21 14 4-8 11-14 21-14 14 0 26 11 26 26 0 19-15 37-47 59Z'};
+const SHP={};for(const k in SHD)SHP[k]=new Path2D(SHD[k]);
+const TOPICS=[['mix','Mix','<svg viewBox="0 0 40 22"><circle cx="8" cy="11" r="7" fill="#ea3f3a"/><text x="27" y="18" font-size="18" font-weight="800" text-anchor="middle" fill="#2f7be0" font-family="sans-serif">A</text></svg>'],
+  ['color','Colors','<svg viewBox="0 0 40 22"><circle cx="8" cy="11" r="7" fill="#ea3f3a"/><circle cx="20" cy="11" r="7" fill="#ffd21f"/><circle cx="32" cy="11" r="7" fill="#2f7be0"/></svg>'],
+  ['number','Numbers','<b>123</b>'],['letter','Letters','<b>ABC</b>'],
+  ['shape','Shapes','<svg viewBox="0 0 40 22"><path d="M2 20 9 4l7 16Z" fill="#3cb94e"/><rect x="20" y="5" width="15" height="15" rx="2" fill="#8b4fd8"/></svg>']];
+const rc=$('#rc'),g=rc.getContext('2d'),rst=$('#rstage');
+let rW=1,rH=1,rDpr=1,rCar=RCARS[0],rTopic='mix',rSlow=true,rRun=false,rRaf=0,rLast=0;
+let lane=1,carX=0,wob=0,scroll=0,speed=0,boost=0,gates=[],rStars=0,phase='lights',lightT=0,nextGate=0,trees=[],sparks=[],finish=null;
+function rSize(){rDpr=devicePixelRatio||1;rW=Math.max(1,rst.clientWidth);rH=Math.max(1,rst.clientHeight);rc.width=Math.round(rW*rDpr);rc.height=Math.round(rH*rDpr)}
+const rRO=new ResizeObserver(rSize);rRO.observe(rst);
+const road=()=>{const m=rW*.1;return{x:m,w:rW-2*m,lw:(rW-2*m)/3}};
+const laneX=i=>{const r=road();return r.x+r.lw*(i+.5)};
+const carY=()=>rH*.8;
+const tileS=()=>Math.min(road().lw*.8,rH*.15);
+function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function said(it){return it.k==='number'?'number '+it.n:it.k==='letter'?'the letter '+it.n:it.k==='shape'?'the '+it.n:it.n}
+function askGate(gt){const t=gt.items[gt.ti];say(`Find ${said(t)}!`)}
+function showTarget(gt){const t=gt.items[gt.ti],q=$('#rq');
+  if(t.k==='color')q.innerHTML=`<i style="background:${t.v}"></i>${t.n}`;
+  else if(t.k==='shape')q.innerHTML=`<svg viewBox="-4 -4 108 108"><path d="${SHD[t.v]}" fill="${t.c}" stroke="#2b2b2b" stroke-width="6" stroke-linejoin="round"/></svg>${t.n}`;
+  else q.innerHTML=`<b style="color:${t.c}">${t.v}</b>`}
+function makeGate(){const t=rTopic==='mix'?rnd(['color','number','letter','shape']):rTopic,cs=shuffle(TC);let items;
+  if(t==='color')items=shuffle(FC).slice(0,3).map(c=>({k:'color',v:c[1],n:c[0]}));
+  else if(t==='number')items=shuffle([1,2,3,4,5,6,7,8,9,10]).slice(0,3).map((v,i)=>({k:'number',v:String(v),n:String(v),c:cs[i]}));
+  else if(t==='letter')items=shuffle([...'ABCDEFGHIJKLMNOPRSTUVWYZ']).slice(0,3).map((v,i)=>({k:'letter',v,n:v,c:cs[i]}));
+  else items=shuffle(Object.keys(SHD)).slice(0,3).map((v,i)=>({k:'shape',v,n:v,c:cs[i]}));
+  return{y:-tileS(),items,ti:Math.random()*3|0,done:false}}
+function rLobby(){$('#rcars').innerHTML=RCARS.map((c,i)=>`<button class="cb${c===rCar?' sel':''}" data-i="${i}" aria-label="${c[0]} car">${carSvg(c[1])}</button>`).join('');
+  $('#rtopics').innerHTML=TOPICS.map(t=>`<button class="topic${t[0]===rTopic?' sel':''}" data-t="${t[0]}">${t[2]}<span>${t[1]}</span></button>`).join('');
+  [...$('#rspd').children].forEach(b=>b.classList.toggle('sel',(b.dataset.s==='1')===rSlow))}
+$('#rcars').addEventListener('click',e=>{const b=e.target.closest('.cb');if(!b)return;rCar=RCARS[+b.dataset.i];rLobby();tone(300,500,.15,'sawtooth',.08);say(`${rCar[0]} car!`)});
+$('#rtopics').addEventListener('click',e=>{const b=e.target.closest('.topic');if(!b)return;rTopic=b.dataset.t;rLobby();pop();say(TOPICS.find(t=>t[0]===rTopic)[1])});
+$('#rspd').addEventListener('click',e=>{const b=e.target.closest('.spd');if(!b)return;rSlow=b.dataset.s==='1';rLobby();pop();say(rSlow?'Slow and steady!':'Fast!')});
+$('#rGo').addEventListener('click',()=>{audio();go('rgo');rSize();rStart()});
+$('#rAgain').addEventListener('click',()=>{pop();rStart()});
+$('#rNew').addEventListener('click',()=>{pop();go('race')});
+$('#horn').addEventListener('click',()=>{tone(415,415,.14,'square',.12);tone(415,415,.2,'square',.12,.2)});
+$('#rq').addEventListener('click',()=>{const gt=gates.find(x=>!x.done);if(gt)askGate(gt)});
+function rStart(){gates=[];sparks=[];finish=null;rStars=0;$('#rstars').innerHTML=starRow(0);lane=1;carX=laneX(1);wob=0;speed=0;boost=0;
+  phase='lights';lightT=0;nextGate=.8;$('#rwin').classList.remove('on');$('#rq').textContent='Ready…';
+  trees=[...Array(12)].map((_,i)=>({side:i%2,y:(i>>1)*rH/5.5,s:.75+Math.random()*.4,f:Math.random()<.3}));
+  rRun=true;rLast=performance.now();cancelAnimationFrame(rRaf);rRaf=requestAnimationFrame(rTick);
+  tone(330,330,.18,'square',.08);say('Red light. Stop!')}
+function rStop(){rRun=false;cancelAnimationFrame(rRaf)}
+function rTick(now){if(!rRun)return;const dt=Math.min(.05,(now-rLast)/1000);rLast=now;rUpdate(dt);rDraw();rRaf=requestAnimationFrame(rTick)}
+function burst(x,y,c){for(let i=0;i<26;i++){const a=Math.random()*6.3,v=80+Math.random()*220;sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.9,c:c||rnd(TC)})}}
+function hit(gt){gt.done=true;const it=gt.items[lane],tg=gt.items[gt.ti];
+  if(lane===gt.ti){chime();boost=1.3;rStars++;$('#rstars').innerHTML=starRow(rStars);burst(laneX(lane),carY()-20,tg.k==='color'?tg.v:tg.c);
+    tone(110,420,.6,'sawtooth',.07);say(`Yes! ${said(tg)}! Vroom!`)}
+  else{boop();wob=1;say(`That's ${said(it)}. We needed ${said(tg)}!`)}
+  nextGate=rSlow?2.4:1.5}
+function rUpdate(dt){const p=lightT;lightT+=dt;
+  if(phase==='lights'){if(p<1.8&&lightT>=1.8){tone(440,440,.18,'square',.08);say('Yellow light. Get ready!')}
+    if(p<3.6&&lightT>=3.6){phase='go';tone(880,880,.3,'square',.08);say('Green light. Go!')}}
+  const want=(phase==='go'||phase==='finish')?rH*(rSlow?.2:.32)*(boost>0?1.8:1):0;
+  speed+=(want-speed)*Math.min(1,dt*(phase==='won'?2:3));boost=Math.max(0,boost-dt);
+  const dy=speed*dt,seg=rH*.2;scroll=(scroll+dy)%seg;
+  trees.forEach(t=>{t.y+=dy;if(t.y>rH+60){t.y-=rH+140;t.f=Math.random()<.3}});
+  carX+=(laneX(lane)-carX)*Math.min(1,dt*9);wob=Math.max(0,wob-dt*1.5);
+  sparks=sparks.filter(s=>(s.l-=dt)>0);sparks.forEach(s=>{s.x+=s.vx*dt;s.y+=s.vy*dt+dy;s.vy+=300*dt});
+  if(phase==='go'){nextGate-=dt;if(nextGate<=0&&!gates.some(x=>!x.done)){
+    if(rStars>=5){phase='finish';finish={y:-40};$('#rq').textContent='Finish line!';say('Drive to the finish line!')}
+    else{const gt=makeGate();gates.push(gt);showTarget(gt);askGate(gt)}}}
+  const cy=carY(),ts=tileS();
+  gates.forEach(gt=>{gt.y+=dy;if(!gt.done&&gt.y>=cy-ts*.35)hit(gt)});gates=gates.filter(gt=>gt.y<rH+ts*2);
+  if(finish){finish.y+=dy;if(phase==='finish'&&finish.y>=cy){phase='won';chime();confetti();burst(carX,cy-20);
+    say('You win! First place! Great driving!');setTimeout(()=>{if(phase==='won')$('#rwin').classList.add('on')},1400)}}}
+function drawTile(x,y,s,it,a){g.save();g.globalAlpha=a;g.fillStyle='rgba(0,0,0,.22)';rr(x-s/2,y-s/2+6,s,s,s*.2);g.fill();
+  g.fillStyle='#fff';g.strokeStyle='#2b2b2b';g.lineWidth=3;rr(x-s/2,y-s/2,s,s,s*.2);g.fill();g.stroke();
+  if(it.k==='color'){g.fillStyle=it.v;g.beginPath();g.arc(x,y,s*.34,0,7);g.fill();g.stroke()}
+  else if(it.k==='shape'){const k=s*.68/100;g.translate(x-50*k,y-50*k);g.scale(k,k);g.fillStyle=it.c;g.fill(SHP[it.v]);g.lineWidth=5;g.lineJoin='round';g.stroke(SHP[it.v])}
+  else{g.fillStyle=it.c;g.font=`800 ${Math.round(s*.66)}px 'Baloo 2',ui-rounded,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(it.v,x,y+s*.07)}
+  g.restore()}
+function drawCar(x,y,w,c,rot){const h=w*1.65;g.save();g.translate(x,y);g.rotate(rot);g.lineJoin='round';
+  g.fillStyle='rgba(0,0,0,.25)';rr(-w*.46,-h*.46+8,w*.92,h,w*.3);g.fill();
+  g.fillStyle='#2b2b2b';for(const [dx,dy] of [[-.5,-.28],[.5,-.28],[-.5,.3],[.5,.3]]){rr(dx*w-w*.12,dy*h-h*.1,w*.24,h*.2,w*.07);g.fill()}
+  g.fillStyle=c;g.strokeStyle='#2b2b2b';g.lineWidth=Math.max(2,w*.06);rr(-w*.45,-h*.5,w*.9,h,w*.3);g.fill();g.stroke();
+  g.fillStyle='rgba(255,255,255,.5)';g.fillRect(-w*.07,-h*.48,w*.14,h*.96);
+  g.fillStyle='#cfeaff';rr(-w*.33,-h*.2,w*.66,h*.2,w*.08);g.fill();g.stroke();rr(-w*.3,h*.18,w*.6,h*.14,w*.07);g.fill();g.stroke();
+  g.fillStyle='#fff6a8';for(const dx of [-.25,.25]){g.beginPath();g.arc(dx*w,-h*.43,w*.08,0,7);g.fill()}
+  g.restore()}
+function rDraw(){const r=road(),seg=rH*.2;g.setTransform(rDpr,0,0,rDpr,0,0);
+  g.fillStyle='#7ccf5a';g.fillRect(0,0,rW,rH);g.fillStyle='#5b5f66';g.fillRect(r.x,0,r.w,rH);
+  g.fillStyle='#fff';g.fillRect(r.x,0,5,rH);g.fillRect(r.x+r.w-5,0,5,rH);
+  g.fillStyle='rgba(255,255,255,.85)';for(let i=1;i<3;i++){const x=r.x+r.lw*i-3;for(let y=-seg+scroll;y<rH;y+=seg)g.fillRect(x,y,6,seg*.5)}
+  trees.forEach(t=>{const x=t.side?rW-r.x/2:r.x/2,s=Math.max(10,r.x*.42*t.s);
+    if(t.f){for(let i=0;i<5;i++){g.fillStyle=['#ff6eb4','#ffd21f','#fff'][i%3];g.beginPath();g.arc(x+Math.cos(i*1.26)*s*.5,t.y+Math.sin(i*1.26)*s*.5,s*.3,0,7);g.fill()}}
+    else{g.fillStyle='#3e9b3a';g.beginPath();g.arc(x,t.y,s,0,7);g.fill();g.fillStyle='#57bd4c';g.beginPath();g.arc(x-s*.25,t.y-s*.25,s*.55,0,7);g.fill()}});
+  if(finish){const h=28,n=12,cw=r.w/n;for(let i=0;i<n;i++)for(let j=0;j<2;j++){g.fillStyle=(i+j)%2?'#2b2b2b':'#fff';g.fillRect(r.x+i*cw,finish.y-h/2+j*h/2,cw,h/2)}}
+  const ts=tileS();gates.forEach(gt=>gt.items.forEach((it,i)=>drawTile(laneX(i),gt.y,ts,it,gt.done&&i!==gt.ti?.3:1)));
+  drawCar(carX,carY(),Math.min(r.lw*.5,72),rCar[1],wob*.35*Math.sin(lightT*28));
+  sparks.forEach(s=>{g.globalAlpha=Math.min(1,s.l*1.5);g.fillStyle=s.c;g.beginPath();g.arc(s.x,s.y,5,0,7);g.fill()});g.globalAlpha=1;
+  if(lightT<4.6){const a=lightT>3.9?Math.max(0,1-(lightT-3.9)/.7):1,bw=Math.min(90,rW*.22),bh=bw*2.6,bx=rW/2-bw/2,by=rH*.16;g.globalAlpha=a;
+    g.fillStyle='#2b2b2b';rr(bx,by,bw,bh,bw*.25);g.fill();
+    [['#ea3f3a',lightT<1.8],['#ffd21f',lightT>=1.8&&lightT<3.6],['#3cb94e',lightT>=3.6]].forEach(([c,on],i)=>{g.fillStyle=on?c:'#555';g.beginPath();g.arc(rW/2,by+bh*(.18+i*.32),bw*.33,0,7);g.fill();
+      if(on){g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.arc(rW/2-bw*.1,by+bh*(.18+i*.32)-bw*.1,bw*.1,0,7);g.fill()}});g.globalAlpha=1}}
+rst.addEventListener('pointerdown',e=>{if(phase==='won')return;e.preventDefault();const r=road(),b=rst.getBoundingClientRect();
+  const nl=Math.max(0,Math.min(2,Math.floor((e.clientX-b.left-r.x)/r.lw)));if(nl!==lane){lane=nl;tone(500,650,.07,'sine',.12)}});
 
 /* ---------- finger paint ---------- */
 const pad=$('#pad'),px=pad.getContext('2d'),wrap=$('#padwrap');const pens=new Map();let hue=0;
