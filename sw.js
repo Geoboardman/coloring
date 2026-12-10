@@ -1,5 +1,5 @@
 // Offline cache for Color Fun. Bump VERSION whenever you upload new files.
-const VERSION = 'colorfun-v5';
+const VERSION = 'colorfun-v6';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'peerjs.min.js',
   'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
@@ -22,7 +22,7 @@ self.addEventListener('fetch', e => {
   if (!sameOrigin && !isFont) return; // leave PeerJS signalling etc. alone
   // Network first for the page itself so updates show up; cache first for everything else.
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(r => {
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(r => {
       const copy = r.clone(); caches.open(VERSION).then(c => c.put('index.html', copy)); return r;
     }).catch(() => caches.match('index.html')));
     return;

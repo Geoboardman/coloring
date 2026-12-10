@@ -1154,7 +1154,7 @@ pad.addEventListener('pointermove',e=>{const p=pens.get(e.pointerId);if(!p)retur
   let c=cur[1];if(c==='rainbow'){hue=(hue+4)%360;c=`hsl(${hue} 85% 58%)`}stroke(p,q,c);pens.set(e.pointerId,q)});
 ['pointerup','pointercancel','pointerleave'].forEach(n=>pad.addEventListener(n,e=>pens.delete(e.pointerId)));
 $('#clear').addEventListener('click',()=>{blank();tone(600,200,.25,'triangle',.2);say('All clean!')});
-try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded&&!document.querySelector('#rgo.on,#kplay.on,#tpaint.on')){reloaded=true;location.reload()}})}catch(e){}
 }
 </script>
 </body>
