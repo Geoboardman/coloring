@@ -183,7 +183,7 @@ button:focus-visible{outline:4px solid #2f7be0;outline-offset:3px}
 .kroom i svg{aspect-ratio:1}
 @media (min-width:640px){.krooms{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #kstage{background:#fff}
-#cw{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;cursor:grab;scrollbar-width:none}
+#cw{position:absolute;inset:0;overflow:hidden;overscroll-behavior:contain;touch-action:none;cursor:grab}
 #cw::-webkit-scrollbar{display:none}
 #cw svg{display:block}#cw svg *{pointer-events:none}
 #cw .hit{fill:transparent;pointer-events:all;cursor:pointer}
@@ -194,6 +194,11 @@ button:focus-visible{outline:4px solid #2f7be0;outline-offset:3px}
 @keyframes kyay{30%{transform:translateY(-14px) scale(1.15)}60%{transform:translateY(0) scale(.95)}}
 #kheads{display:flex;justify-content:center;gap:2px}#kheads svg{width:38px;height:42px}
 #kheads svg.kc{animation:yay .5s}
+#kheads{flex-wrap:wrap;max-width:100%}#kheads.many{gap:0}#kheads.many svg{width:24px;height:27px}
+.kroom i.h2{right:66px}
+.kz{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:8px;z-index:2}
+.kz .rb{width:48px;height:48px}
+.ktog{display:grid;gap:8px}
 #kq b{font-size:28px;margin:4px 4px 0}
 @media (prefers-reduced-motion:reduce){.khint,.kyay{animation:none}}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
@@ -410,7 +415,7 @@ button:focus-visible{outline:4px solid #2f7be0;outline-offset:3px}
     <div class="badge"><span>Cat Hunt</span></div>
   </div>
   <div class="rl">
-    <div class="spds" id="kmode"><button class="spd" data-m="all">All cats</button><button class="spd" data-m="color">By color</button></div>
+    <div class="ktog"><div class="spds" id="kdiff"><button class="spd" data-h="0">Easy: 8 cats</button><button class="spd" data-h="1">Hard: 15 cats</button></div><div class="spds" id="kmode"><button class="spd" data-m="all">All cats</button><button class="spd" data-m="color">By color</button></div></div>
     <div class="krooms" id="krooms"></div>
   </div>
 </section>
@@ -424,6 +429,7 @@ button:focus-visible{outline:4px solid #2f7be0;outline-offset:3px}
   <div id="kheads"></div>
   <div class="stage" id="kstage">
     <div id="cw"></div>
+    <div class="kz"><button class="rb" id="kzin" aria-label="Zoom in"><svg viewBox="0 0 32 32"><path d="M16 7v18M7 16h18"/></svg></button><button class="rb" id="kzout" aria-label="Zoom out"><svg viewBox="0 0 32 32"><path d="M7 16h18"/></svg></button></div>
     <div class="win" id="kwin">
       <svg viewBox="-40 -55 80 90"><g id="kwcat"></g></svg>
       <b>You found them all!</b>
@@ -1014,6 +1020,23 @@ const ke=(x,y,rx,ry,f)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill
 const kp=(d,f)=>`<path d="${d}" fill="${f}" ${KI}/>`;
 const kl=(d,w=5,c='#2b2b2b')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
 const cloud=(x,y,s)=>`<g fill="#fff">${kcn(x,y,40*s,'#fff')}${kcn(x+45*s,y-15*s,50*s,'#fff')}${kcn(x+95*s,y,40*s,'#fff')}${kn(x,y,95*s,40*s,'#fff')}</g>`;
+
+const BC=['#ea3f3a','#2f7be0','#ffd21f','#3cb94e','#8b4fd8','#ff8c1a','#ff6eb4','#5bc0be'];
+const books=(x,y,n,k=0)=>{let o='',yy=y;for(let i=0;i<n;i++){const w=70+((i+k)*23)%40,h=16;yy-=h;o+=kr(x-w/2+((i*13+k)%11)-5,yy,w,h,BC[(i+k)%8],3)}return o};
+const blocks=(x,y,ls,k=0)=>ls.map((l,i)=>{const bx=x+(i%3)*46-46+(i>2?23:0),by=y-(i>2?92:46);return kr(bx-22,by,44,44,BC[(i+k)%8],5)+`<text x="${bx}" y="${by+33}" font-size="30" font-weight="800" text-anchor="middle" fill="#fff" stroke="#2b2b2b" stroke-width="1.5" font-family="sans-serif">${l}</text>`}).join('');
+const ball=(x,y,r,c)=>kc(x,y-r,r,c)+kl(`M${x-r} ${y-r}q${r} ${r*.6} ${2*r} 0`,5,'#fff');
+const yarn=(x,y,c)=>kc(x,y-22,22,c)+kl(`M${x-16} ${y-34}q16 12 30 0M${x-20} ${y-22}q20 10 40 0M${x-14} ${y-10}q14 8 28 0`,3,'rgba(0,0,0,.3)');
+const mug=(x,y,c)=>kr(x-16,y-34,32,34,c,5)+kl(`M${x+16} ${y-26}q14 0 14 10t-14 10`,5);
+const potplant=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${kp('M0 -40q-40-50-20-100q20 50 20 100Z','#3cb94e')}${kp('M0 -40q40-50 20-100q-20 50-20 100Z','#3cb94e')}${kp('M0 -40q-60-20-60-70q40 20 60 70Z','#4fb247')}${kp('M-30 -45h60l-8 45h-44Z','#e07a3a')}</g>`;
+const teddy=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${kc(-26,-112,14,'#b07a45')}${kc(26,-112,14,'#b07a45')}${ke(0,-40,38,42,'#b07a45')}${kc(0,-95,32,'#b07a45')}${ke(0,-86,13,10,'#e8c49a')}<circle cx="-11" cy="-102" r="4" fill="#2b2b2b"/><circle cx="11" cy="-102" r="4" fill="#2b2b2b"/>${ke(-26,-8,14,10,'#b07a45')}${ke(26,-8,14,10,'#b07a45')}</g>`;
+const toycar=(x,y,c)=>kp(`M${x-50} ${y-14}v-16q0-6 8-8l14-4 12-14h32l14 16 12 2q8 2 8 10v14Z`,c)+kc(x-28,y-10,11,'#2b2b2b')+kc(x+28,y-10,11,'#2b2b2b');
+const basket=(x,y,w=110)=>kp(`M${x-w/2} ${y-60}h${w}l-10 60h-${w-20}Z`,'#c98d56')+kl(`M${x-w/2+8} ${y-40}h${w-16}M${x-w/2+12} ${y-20}h${w-24}`,4,'#8b5a2b');
+const bunting=(x0,x1,y)=>{let o=kl(`M${x0} ${y}Q${(x0+x1)/2} ${y+40} ${x1} ${y}`,4);for(let x=x0+20,i=0;x<x1-10;x+=50,i++){const yy=y+40*(1-((2*(x-x0)/(x1-x0))-1)**2)*.5*2/2;o+=kp(`M${x-16} ${yy}h32l-16 34Z`,BC[i%8])}return o};
+const wclock=(x,y)=>kc(x,y,40,'#fff')+kl(`M${x} ${y}v-26M${x} ${y}l18 10`,6);
+const bird=(x,y,c)=>ke(x,y,18,13,c)+kc(x+14,y-10,9,c)+`<path d="M${x+22} ${y-11}l9 3-9 3Z" fill="#ff8c1a"/><circle cx="${x+16}" cy="${y-12}" r="2.5" fill="#2b2b2b"/>`;
+const flower=(x,y,c,h=60)=>kl(`M${x} ${y}v-${h}`,5,'#2e8a3a')+[0,1,2,3,4].map(i=>kcn(x+Math.cos(i*1.26)*11,y-h+Math.sin(i*1.26)*11,9,c)).join('')+kcn(x,y-h,7,'#ffd21f');
+const rock=(x,y,w)=>kp(`M${x-w/2} ${y}q-6-${w*.4} ${w*.25}-${w*.5}q${w*.3}-${w*.15} ${w*.55} 0q${w*.25} ${w*.15} ${w*.2} ${w*.5}Z`,'#a3abb5');
+const butterfly=(x,y,c)=>ke(x-10,y,11,15,c)+ke(x+10,y,11,15,c)+kl(`M${x} ${y-12}v24`,5);
 function catHead(f,closed){const dk=f==='#3a3a3a',wc=dk?'#ddd':'#2b2b2b';
   const eyes=closed?kl('M-18 -2q6 6 12 0M6 -2q6 6 12 0',4):
     `<ellipse cx="-11" cy="-3" rx="7" ry="8" fill="${dk?'#ffd21f':'#2b2b2b'}"/><ellipse cx="11" cy="-3" rx="7" ry="8" fill="${dk?'#ffd21f':'#2b2b2b'}"/>`+
@@ -1033,8 +1056,9 @@ const S=(x,y,s,p)=>({x,y,s,p});
 const ROOMS=[
  {name:'Living room',say:'The living room!',parts:()=>{const o=[kn(0,0,1500,700,'#ffe2b8')];for(let x=0;x<1500;x+=60)o.push(kn(x,0,24,700,'#ffd7a3'));
    o.push(kn(0,700,1500,300,'#c98d56'));for(let y=760;y<1000;y+=60)o.push(kl(`M0 ${y}H1500`,4,'#b47a46'));o.push(kn(0,690,1500,16,'#fff'));
+   o.push(bunting(0,560,30),bunting(1120,1500,30),wclock(1010,170),kr(930,300,180,14,'#a86a3a',3),potplant(960,300,.45),mug(1010,300,'#ff6eb4'),books(1060,300,2,3),S(1080,286,.42,'sit'));
    o.push(kr(150,120,300,290,'#9fd8ff',8),cloud(190,220,.6),kl('M300 120v290M150 265h300',8),kr(130,405,340,24,'#fff',6));
-   o.push(S(300,405,.7,'sit'));
+   o.push(potplant(200,405,.45),S(300,405,.7,'sit'),mug(400,405,'#2f7be0'));
    o.push(kp('M120 100h90q-20 160 10 340h-100Z','#ea3f3a'),S(484,300,.7,'peek'),kp('M480 100h-90q20 160-10 340h100Z','#ea3f3a'),kl('M100 100H500',10));
    o.push(kr(600,150,160,130,'#fff',4),kn(615,165,130,100,'#bfe6a8'),kcn(700,195,18,'#ffd21f'),'<path d="M615 265q40-50 70-20t60-10v30H615Z" fill="#3cb94e"/>',S(680,150,.55,'sit'));
    o.push(kr(810,190,110,100,'#fff',4),kn(825,205,80,70,'#ffd1e8'),'<path d="M865 262c-14-10-22-18-22-27 0-6 5-10 10-10 5 0 9 3 12 8 3-5 7-8 12-8 5 0 10 4 10 10 0 9-8 17-22 27Z" fill="#ea3f3a"/>');
@@ -1047,15 +1071,20 @@ const ROOMS=[
    o.push(kl('M1080 870V430',10),ke(1080,872,50,14,'#555'),kp('M1030 430h100l-20-90h-60Z','#ffd21f'));
    o.push(ke(760,905,340,70,'#ff9ccf'),`<ellipse cx="760" cy="905" rx="290" ry="50" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="14 12"/>`);
    o.push(S(620,535,.75,'peek'),S(900,535,.75,'peek'));
-   o.push(kr(520,520,480,170,'#2f9e8f',30),kr(540,670,440,80,'#36b3a2',16),kr(490,600,70,200,'#2f9e8f',24),kr(960,600,70,200,'#2f9e8f',24),kr(575,595,90,80,'#ffd21f',20),S(780,675,.6,'sit'));
+   o.push(kr(520,520,480,170,'#2f9e8f',30),kr(540,670,440,80,'#36b3a2',16),kr(490,600,70,200,'#2f9e8f',24),kr(960,600,70,200,'#2f9e8f',24),kr(575,595,90,80,'#ffd21f',20),kr(860,600,90,80,'#ff6eb4',20),S(780,675,.6,'sit'),S(760,522,.55,'sleep'));
    o.push(S(760,930,.7,'sleep'),kr(620,800,260,24,'#a86a3a',6),kr(640,824,16,100,'#a86a3a',3),kr(844,824,16,100,'#a86a3a',3));
-   o.push(S(1020,968,.75,'sleep'));
+   o.push(S(1020,968,.75,'sleep'),books(720,800,3,2),mug(830,800,'#ffd21f'));
    o.push(kp('M110 800q-60-80-40-150q30 60 40 150Z','#3cb94e'),kp('M110 800q60-80 40-150q-30 60-40 150Z','#3cb94e'),S(110,815,.7,'peek'),kp('M50 800h120l-15 110h-90Z','#e07a3a'));
    o.push(S(1270,875,.7,'peek'),kr(1190,860,160,110,'#d9a467',4),kp('M1190 860l-30-35h55l25 35Z','#e8b77a'),kp('M1350 860l30-35h-55l-25 35Z','#e8b77a'));
+   o.push(S(450,925,.55,'peek'),teddy(420,970,.75),blocks(300,990,['A','B','C','D','E'],1),S(1440,955,.5,'peek'),basket(1440,990),yarn(1410,940,'#ff6eb4'),yarn(1460,945,'#7fb4ff'),
+     S(590,958,.5,'peek'),books(580,990,4,5),ball(1130,990,30,'#ea3f3a'),toycar(900,995,'#2f7be0'),ball(240,860,22,'#ffd21f'),yarn(1000,870,'#ff9a3c'));
    return o}},
  {name:'Kitchen',say:'The kitchen!',parts:()=>{const o=[kn(0,0,1500,700,'#d9f2ff')];
    for(let x=0;x<1500;x+=100)for(let y=700;y<1000;y+=100)o.push(kn(x,y,100,100,(x+y)/100%2?'#fff':'#ffd9a0'));
    for(let x=100;x<940;x+=40)for(let y=410;y<560;y+=40)o.push(`<rect x="${x}" y="${y}" width="40" height="40" fill="#fff" stroke="#bfe3f5" stroke-width="3"/>`);
+   o.push(S(600,120,.5,'sit'),kr(110,86,30,34,'#ffd21f',4),kr(150,76,36,44,'#ea3f3a',4),kr(196,92,26,28,'#7fb4ff',4),potplant(480,120,.45),kr(650,90,40,30,'#fff',5),wclock(1100,120),
+     kr(1240,450,240,14,'#a86a3a',3),S(1300,450,.45,'sit'),kr(1360,410,30,40,'#ffd21f',5),kr(1400,400,30,50,'#ea3f3a',5),kr(1440,415,28,35,'#3cb94e',5),
+     kl('M120 430H700',6),...[180,260,340,420,500,580,660].map((x,i)=>kl(`M${x} 430v${30+i%3*12}`,5)+kc(x,470+i%3*12,10,BC[i%8])));
    o.push(kr(100,120,600,200,'#8fd0b0',8),kn(108,128,134,184,'#4d6b5e'),kl('M108 220h134',5,'#2b2b2b'),S(175,312,.5,'sit'),kp('M100 120L40 140V300L100 320Z','#a6dcc1'));
    o.push(kl('M400 120v200M550 120v200M250 120v200',5));[370,430,520,580,680].forEach(x=>o.push(kc(x,290,7,'#fff')));
    o.push(kr(760,140,220,230,'#9fd8ff',6),cloud(790,230,.5),kl('M870 140v230M760 255h220',8),kr(745,365,250,20,'#fff',4),S(870,365,.55,'sit'));
@@ -1063,67 +1092,99 @@ const ROOMS=[
    o.push(S(860,572,.55,'peek'),kr(80,560,880,26,'#f2f2f2',4),kl('M900 560v-55h-35',10));
    o.push(kr(100,586,840,300,'#8fd0b0',6),kl('M310 586v300M520 586v300M730 586v300',5));[290,330,500,540,750].forEach(x=>o.push(kc(x,640,7,'#fff')));
    o.push(kn(618,600,94,270,'#4d6b5e'),S(665,870,.55,'peek'),kp('M520 586L470 606V866L520 886Z','#a6dcc1'));
-   o.push(S(520,560,.55,'sit'),S(1105,240,.65,'sit'),S(1214,650,.6,'peek'));
+   o.push(S(440,560,.5,'peek'),kr(400,470,60,90,'#ff8c1a',4),kr(470,490,50,70,'#2f7be0',4),kp('M560 560a40 26 0 0 1 80 0Z','#fff'),kc(580,530,13,'#ea3f3a'),kc(610,528,12,'#ffd21f'),kc(595,515,11,'#3cb94e'),mug(700,560,'#ff6eb4'),potplant(810,365,.35),S(520,560,.55,'sit'),S(1105,240,.65,'sit'),S(1214,650,.6,'peek'));
    o.push(kr(1000,240,210,660,'#f4f6f8',16),kl('M1000 520H1210',5),kr(1175,300,12,120,'#999',4),kr(1175,560,12,140,'#999',4),kc(1050,300,14,'#ea3f3a'),kc(1090,330,12,'#ffd21f'),kc(1060,360,10,'#2f7be0'));
    o.push(S(958,818,.55,'peek'),kp('M925 810h70l-8 100h-54Z','#7fb4ff'),kr(918,800,84,14,'#5a8fd8',4));
    o.push(S(1350,965,.7,'sleep'),kr(1250,744,16,190,'#a86a3a',3),kr(1450,744,16,190,'#a86a3a',3),kr(1230,720,250,24,'#a86a3a',6),S(1330,720,.5,'sleep'),
      kp('M1410 720a32 22 0 0 1 64 0Z','#fff'),kc(1430,698,12,'#ea3f3a'),kc(1455,700,11,'#ffd21f'));
+   o.push(S(785,965,.5,'peek'),kp('M745 940h80l-8 50h-64Z','#7fb4ff'),kl('M760 940q25-50 50 0',5),S(110,968,.55,'peek'),kp('M60 960h110l-10-90h-90Z','#d9a467'),kr(90,860,20,24,'#3cb94e',4),kr(120,850,26,30,'#ea3f3a',4),
+     ke(380,985,34,12,'#ea3f3a'),ke(460,985,34,12,'#7fb4ff'),ball(600,990,26,'#ff8c1a'),toycar(1140,990,'#ea3f3a'));
    return o}},
  {name:'Backyard',say:'The backyard!',parts:()=>{const o=[kn(0,0,1500,1000,'#9fd8ff'),kcn(1390,110,60,'#ffd21f'),cloud(120,120,1),cloud(620,80,.8),cloud(950,160,.6),kn(0,620,1500,380,'#7ccf5a')];
+   o.push(butterfly(300,300,'#ff6eb4'),butterfly(820,360,'#ffd21f'),bird(520,250,'#2f7be0'),bird(560,230,'#ea3f3a'));
    o.push(kn(0,500,1500,16,'#fff'),kn(0,590,1500,16,'#fff'),S(700,478,.7,'peek'));
    for(let x=0;x<1500;x+=70)o.push(kp(`M${x+8} 640V472l26-26l26 26V640Z`,'#fff'));
    o.push(S(426,452,.55,'sit'));
    o.push(kp('M1120 900L1140 420H1200L1220 900Z','#8b5a2b'),kp('M1195 500L1360 430L1366 450L1200 530Z','#8b5a2b'),kc(1170,290,150,'#3e9b3a'),kc(1050,360,90,'#3e9b3a'),kc(1290,350,100,'#3e9b3a'),
-     S(1110,330,.6,'peek'),kc(1060,392,72,'#4fb247'),kc(1250,250,70,'#4fb247'),S(1330,440,.55,'sit'));
+     S(1110,330,.6,'peek'),kc(1060,392,72,'#4fb247'),kc(1250,250,70,'#4fb247'),S(1330,440,.55,'sit'),kr(1145,520,60,60,'#ffd21f',4),kp('M1135 525L1175 490L1215 525Z','#ea3f3a'),kc(1175,550,10,'#3a2a1a'),S(1175,492,.35,'sit'));
    [[1110,230],[1230,330],[1300,280],[1020,330]].forEach(([x,y])=>o.push(kcn(x,y,11,'#ea3f3a')));
+   o.push(flower(60,700,'#ff6eb4',70),flower(110,710,'#8b4fd8',55),flower(480,690,'#ffd21f',60),flower(860,700,'#fff',50),flower(1450,690,'#ff9ccf',60));
    o.push(S(320,648,.7,'peek'),kc(230,720,80,'#4fb247'),kc(330,705,90,'#4fb247'),kc(420,730,75,'#4fb247'));
    o.push(kr(620,780,180,140,'#ea3f3a',4),kp('M680 920V865a30 30 0 0 1 60 0V920Z','#3a2a1a'),S(710,918,.5,'peek'),kp('M595 795L710 700L825 795Z','#8b4fd8'),S(710,712,.5,'sit'));
    o.push(S(520,905,.65,'peek'));[450,485,520,555,590,625].forEach((x,i)=>o.push(kl(`M${x} 960V${880+(i%2)*15}`,6,'#2e8a3a'),kc(x,875+(i%2)*15,18,['#ff6eb4','#ffd21f','#8b4fd8','#ff8c1a','#ea3f3a','#fff'][i])));
    o.push(kn(430,940,220,40,'#8b5a2b',10));
    o.push(S(1000,960,.7,'sleep'),kr(880,790,260,16,'#a86a3a',4),kr(895,806,14,50,'#a86a3a'),kr(1111,806,14,50,'#a86a3a'),kr(880,850,260,20,'#a86a3a',4),kr(895,870,14,90,'#a86a3a'),kr(1111,870,14,90,'#a86a3a'),S(1060,850,.6,'sit'));
    o.push(S(1395,872,.6,'peek'),kp('M1320 860h150l-30 60h-90Z','#ff8c1a'),kl('M1330 875l-60 30',8),kc(1395,945,22,'#3a3a3a'));
+   o.push(S(200,880,.55,'peek'),kr(60,880,280,90,'#f3d9a4',8),kr(60,870,280,18,'#c98d56',4),kp('M120 900h40l-5 40h-30Z','#2f7be0'),kl('M125 900q15-25 30 0',4),toycar(260,920,'#3cb94e'),
+     S(1260,975,.5,'peek'),rock(1230,995,110),rock(1300,995,80),S(1450,640,.5,'sit'),kr(1420,640,60,40,'#2f7be0',6),kr(1445,680,12,120,'#8b5a2b',2),
+     ball(800,990,28,'#ffd21f'),flower(1180,990,'#ea3f3a',50),flower(1200,990,'#ffd21f',40),butterfly(1000,700,'#8b4fd8'));
    return o}}];
-const KN=8;let kRoom=0,kMode='all',kCats=[],kFound=0,kOrder=[],kTi=0,kZ=1,kDone=false;
+let KN=8,kHard=false;let kRoom=0,kMode='all',kCats=[],kFound=0,kOrder=[],kTi=0,kZ=1,kDone=false;
 let KS={done:{}};try{const s=JSON.parse(localStorage.getItem('colorfun-cats')||'null');if(s&&s.done&&typeof s.done==='object')KS.done=s.done}catch(e){}
 const kSave=()=>{try{localStorage.setItem('colorfun-cats',JSON.stringify(KS))}catch(e){}};
 function roomSVG(i,cats,parts){const map=new Map((cats||[]).map(c=>[c.spot,c]));let n=0;
   return (parts||ROOMS[i].parts()).map(p=>{if(typeof p==='string')return p;const c=map.get(p);n++;
     return c?`<g transform="translate(${p.x} ${p.y}) scale(${p.s})"><g class="kb" id="kb${c.i}">${catSVG(p.p,c.f[1])}</g></g>`:''}).join('')}
 const headIcon=f=>`<svg viewBox="-40 -55 80 90"><g>${catHead(f||'#efe8d4')}</g></svg>`;
-function cPick(){$('#krooms').innerHTML=ROOMS.map((r,i)=>`<button class="kroom" data-i="${i}"><svg viewBox="0 0 1500 1000">${roomSVG(i)}</svg><b>${r.name}</b>${KS.done[i]?'<i>'+TROPHY_SM+'</i>':''}</button>`).join('');
-  [...$('#kmode').children].forEach(b=>b.classList.toggle('sel',b.dataset.m===kMode))}
+function cPick(){$('#krooms').innerHTML=ROOMS.map((r,i)=>`<button class="kroom" data-i="${i}"><svg viewBox="0 0 1500 1000">${roomSVG(i)}</svg><b>${r.name}</b>${KS.done[i]?'<i>'+TROPHY_SM+'</i>':''}${KS.done[i+'h']?'<i class="h2">'+TROPHY_SM+'</i>':''}</button>`).join('');
+  [...$('#kmode').children].forEach(b=>b.classList.toggle('sel',b.dataset.m===kMode));[...$('#kdiff').children].forEach(b=>b.classList.toggle('sel',(b.dataset.h==='1')===kHard))}
+$('#kdiff').addEventListener('click',e=>{const b=e.target.closest('.spd');if(!b)return;kHard=b.dataset.h==='1';cPick();pop();say(kHard?'Hard! Fifteen sneaky cats!':'Easy! Eight cats!')});
 $('#krooms').addEventListener('click',e=>{const b=e.target.closest('.kroom');if(!b)return;audio();kRoom=+b.dataset.i;go('kplay');kStart()});
 $('#kmode').addEventListener('click',e=>{const b=e.target.closest('.spd');if(!b)return;kMode=b.dataset.m;cPick();pop();say(kMode==='all'?'Find all the cats!':'Find each color cat!')});
-const cw=$('#cw');
-function kSize(keep){const st=$('#kstage'),sv=cw.querySelector('svg');if(!sv)return;const fx=keep?(cw.scrollLeft+cw.clientWidth/2)/(1500*kZ):.5,fy=keep?(cw.scrollTop+cw.clientHeight/2)/(1000*kZ):.5;
-  kZ=Math.max(.5,Math.min(1.2,st.clientHeight*1.45/1000));sv.setAttribute('width',1500*kZ);sv.setAttribute('height',1000*kZ);
-  cw.scrollLeft=fx*1500*kZ-cw.clientWidth/2;cw.scrollTop=fy*1000*kZ-cw.clientHeight/2}
+const cw=$('#cw');let kMin=.5,kMax=2;
+function kSetZ(z,cx,cy){const sv=cw.querySelector('svg');if(!sv)return;z=Math.max(kMin,Math.min(kMax,z));
+  const wx=(cw.scrollLeft+cx)/kZ,wy=(cw.scrollTop+cy)/kZ;kZ=z;sv.setAttribute('width',1500*z);sv.setAttribute('height',1000*z);
+  cw.scrollLeft=wx*z-cx;cw.scrollTop=wy*z-cy}
+function kSize(keep){const sv=cw.querySelector('svg');if(!sv)return;const W=cw.clientWidth,H=cw.clientHeight;if(!W||!H)return;
+  kMin=Math.max(W/1500,H/1000);kMax=kMin*4.5;
+  if(keep)kSetZ(kZ,W/2,H/2);else{kZ=kMin;sv.setAttribute('width',1500*kZ);sv.setAttribute('height',1000*kZ);kSetZ(kMin*(kHard?1.6:1.45),W/2,H/2);
+    cw.scrollLeft=(1500*kZ-W)/2;cw.scrollTop=(1000*kZ-H)/2}}
 const kRO=new ResizeObserver(()=>kSize(true));kRO.observe($('#kstage'));
 function kHeads(){$('#kheads').innerHTML=kCats.map((c,i)=>headIcon(c.got?c.f[1]:(kMode==='color'&&i===kOrder[kTi]?null:null))).join('')}
 function kPrompt(){const q=$('#kq');if(kDone){q.textContent='You found them all!';return}
   if(kMode==='all')q.innerHTML=`Find the cats! <b>${kFound}</b> / ${KN}`;
   else{const c=kCats[kOrder[kTi]];q.innerHTML=`<i style="background:${c.f[1]}"></i>${c.f[0]} cat`}}
 function kAsk(){if(kDone)return;if(kMode==='all')say(kFound?`${KN-kFound} more cats to find!`:`Find ${KN} cats! Move the picture to look around!`);else say(`Find the ${kCats[kOrder[kTi]].f[0]} cat!`)}
-function kStart(){const R=ROOMS[kRoom],kParts=R.parts(),spots=kParts.filter(p=>typeof p!=='string'),pick=shuffle(spots).slice(0,KN),cols=shuffle(KCOL);
+function kStart(){KN=kHard?15:8;const R=ROOMS[kRoom],kParts=R.parts(),spots=kParts.filter(p=>typeof p!=='string'),pick=shuffle(spots).slice(0,KN);
+  if(kHard)pick.forEach(p=>p.s*=.8);let cols=shuffle(KCOL);while(cols.length<KN)cols=cols.concat(shuffle(KCOL));
   kCats=pick.map((s,i)=>({spot:s,f:cols[i],i,got:false}));kFound=0;kTi=0;kDone=false;kOrder=shuffle(kCats.map(c=>c.i));
   const hits=kCats.map(c=>{const h=KHIT[c.spot.p];return `<circle class="hit" data-i="${c.i}" cx="${c.spot.x}" cy="${c.spot.y+h[0]*c.spot.s}" r="${h[1]*c.spot.s+12}"/>`}).join('');
   cw.innerHTML=`<svg viewBox="0 0 1500 1000">${roomSVG(kRoom,kCats,kParts)}<g id="krings"></g>${hits}</svg>`;
-  $('#kwin').classList.remove('on');kHeads();kPrompt();kSize(false);say(`${R.say} `+(kMode==='all'?`Find ${KN} cats! Move the picture to look around!`:`Find the ${kCats[kOrder[0]].f[0]} cat!`))}
+  $('#kwin').classList.remove('on');$('#kheads').classList.toggle('many',KN>8);kHeads();kPrompt();kSize(false);say(`${R.say} `+(kMode==='all'?`Find ${KN} cats! Move the picture to look around!`:`Find the ${kCats[kOrder[0]].f[0]} cat!`))}
 function ring(c,cls){const h=KHIT[c.spot.p];return `<circle class="${cls}" cx="${c.spot.x}" cy="${c.spot.y+h[0]*c.spot.s}" r="${h[1]*c.spot.s+8}"/>`}
 function kGot(c){c.got=true;kFound++;$('#krings').insertAdjacentHTML('beforeend',ring(c,'kring'));const b=$('#kb'+c.i);if(b){b.classList.remove('kyay');void b.getBBox();b.classList.add('kyay')}
   kHeads();chime();const fr=cw.getBoundingClientRect();burstAt(fr,c)}
 function burstAt(fr,c){const h=KHIT[c.spot.p];confettiAt(fr.left+(c.spot.x*kZ-cw.scrollLeft),fr.top+((c.spot.y+h[0]*c.spot.s)*kZ-cw.scrollTop),c.f[1])}
-let kDown=null,kMoved=false;
-cw.addEventListener('pointerdown',e=>{kMoved=false;if(e.pointerType==='mouse'){kDown={x:e.clientX,y:e.clientY,l:cw.scrollLeft,t:cw.scrollTop}}});
-window.addEventListener('pointermove',e=>{if(!kDown)return;const dx=e.clientX-kDown.x,dy=e.clientY-kDown.y;if(Math.abs(dx)+Math.abs(dy)>6)kMoved=true;cw.scrollLeft=kDown.l-dx;cw.scrollTop=kDown.t-dy});
-window.addEventListener('pointerup',()=>{kDown=null});
-cw.addEventListener('click',e=>{if(kMoved||kDone)return;const h=e.target.closest('.hit');if(!h)return;const c=kCats[+h.dataset.i];
+function kTap(x,y){if(kDone)return;const hs=document.elementsFromPoint(x,y).filter(e=>e.classList&&e.classList.contains('hit')).map(e=>kCats[+e.dataset.i]);if(!hs.length)return;
+  const r=cw.getBoundingClientRect(),dist=k=>{const h=KHIT[k.spot.p];return Math.hypot(k.spot.x*kZ-cw.scrollLeft+r.left-x,(k.spot.y+h[0]*k.spot.s)*kZ-cw.scrollTop+r.top-y)};
+  const open=hs.filter(k=>!k.got).sort((a,b)=>dist(a)-dist(b)),c=open[0]||hs[0];
   if(c.got){say(`You found the ${c.f[0]} cat!`);return}
-  if(kMode==='color'){const t=kCats[kOrder[kTi]];if(c!==t){boop();say(`That's the ${c.f[0]} cat. Find the ${t.f[0]} cat!`);return}
+  if(kMode==='color'){let t=kCats[kOrder[kTi]];if(c!==t&&c.f===t.f){const j=kOrder.indexOf(c.i);kOrder[j]=t.i;kOrder[kTi]=c.i;t=c}if(c!==t){boop();say(`That's the ${c.f[0]} cat. Find the ${t.f[0]} cat!`);return}
     kGot(c);kTi++;if(kFound<KN){kPrompt();say(`Yes! The ${c.f[0]} cat! Now find the ${kCats[kOrder[kTi]].f[0]} cat!`)}}
   else{kGot(c);kPrompt();if(kFound<KN)say(`${c.f[0]} cat! ${kFound}!`)}
-  if(kFound>=KN)kWin()});
-function kWin(){kDone=true;kPrompt();$('#kwcat').innerHTML=catHead(rnd(KCOL)[1]);KS.done[kRoom]=1;kSave();confetti();
+  if(kFound>=KN)kWin()}
+/* touch: one finger pans (with a little glide), two fingers pinch-zoom, a quick tap picks */
+const kPt=new Map();let kG=null,kVel={x:0,y:0},kGlide=0;
+function kMid(){const p=[...kPt.values()],r=cw.getBoundingClientRect();return{x:(p[0].x+p[1].x)/2-r.left,y:(p[0].y+p[1].y)/2-r.top,d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}}
+cw.addEventListener('pointerdown',e=>{e.preventDefault();cancelAnimationFrame(kGlide);try{cw.setPointerCapture(e.pointerId)}catch(_){}
+  kPt.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(kPt.size===1)kG={pinch:false,sx:e.clientX,sy:e.clientY,t:performance.now(),moved:0,lx:e.clientX,ly:e.clientY,lt:performance.now()};
+  else if(kPt.size===2&&kG){const m=kMid();kG.pinch=true;kG.d0=m.d;kG.z0=kZ;kG.mx=m.x;kG.my=m.y}});
+cw.addEventListener('pointermove',e=>{if(!kPt.has(e.pointerId)||!kG)return;const p=kPt.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+  if(kPt.size>=2){const m=kMid();kSetZ(kG.z0*m.d/Math.max(20,kG.d0),m.x,m.y);cw.scrollLeft-=m.x-kG.mx;cw.scrollTop-=m.y-kG.my;kG.mx=m.x;kG.my=m.y;return}
+  if(kG.pinch)return;cw.scrollLeft-=dx;cw.scrollTop-=dy;kG.moved+=Math.abs(dx)+Math.abs(dy);
+  const now=performance.now(),dt=Math.max(1,now-kG.lt);kVel={x:(e.clientX-kG.lx)/dt,y:(e.clientY-kG.ly)/dt};kG.lx=e.clientX;kG.ly=e.clientY;kG.lt=now});
+function kUp(e){if(!kPt.has(e.pointerId))return;kPt.delete(e.pointerId);if(!kG)return;
+  if(kPt.size===0){const g=kG;kG=null;
+    if(!g.pinch&&g.moved<12&&performance.now()-g.t<600&&e.type==='pointerup'){kTap(e.clientX,e.clientY);return}
+    if(!g.pinch&&performance.now()-g.lt<80){let vx=kVel.x*16,vy=kVel.y*16;const step=()=>{cw.scrollLeft-=vx;cw.scrollTop-=vy;vx*=.92;vy*=.92;if(Math.abs(vx)+Math.abs(vy)>.5)kGlide=requestAnimationFrame(step)};kGlide=requestAnimationFrame(step)}}
+  else if(kPt.size===1){const p=[...kPt.values()][0];kG.lx=p.x;kG.ly=p.y}}
+cw.addEventListener('pointerup',kUp);cw.addEventListener('pointercancel',kUp);
+cw.addEventListener('wheel',e=>{e.preventDefault();const r=cw.getBoundingClientRect();
+  if(e.ctrlKey||Math.abs(e.deltaY)>Math.abs(e.deltaX)&&!e.shiftKey)kSetZ(kZ*Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top);else{cw.scrollLeft+=e.deltaX;cw.scrollTop+=e.deltaY}},{passive:false});
+$('#kzin').addEventListener('click',()=>{pop();kSetZ(kZ*1.4,cw.clientWidth/2,cw.clientHeight/2)});
+$('#kzout').addEventListener('click',()=>{pop();kSetZ(kZ/1.4,cw.clientWidth/2,cw.clientHeight/2)});
+function kWin(){kDone=true;kPrompt();$('#kwcat').innerHTML=catHead(rnd(KCOL)[1]);KS.done[kRoom+(kHard?'h':'')]=1;kSave();confetti();
   say(`You found all ${KN} cats! Let's count them!`,()=>{const hs=[...$('#kheads').children];hs.forEach(h=>h.classList.remove('kc'));
     hs.forEach((h,i)=>setTimeout(()=>{h.classList.add('kc');tone(500+i*50,540+i*50,.1);say(String(i+1))},i*700));
     setTimeout(()=>{say(`${KN} cats! Great finding!`);$('#kwin').classList.add('on')},KN*700+400)})}
