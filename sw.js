@@ -1,5 +1,5 @@
 // Offline cache for Color Fun. Bump VERSION whenever you upload new files.
-const VERSION = 'colorfun-v7';
+const VERSION = 'colorfun-v8';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'peerjs.min.js',
   'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 

@@ -201,6 +201,21 @@ button:focus-visible{outline:4px solid #2f7be0;outline-offset:3px}
 .ktog{display:grid;gap:8px}
 #kq b{font-size:28px;margin:4px 4px 0}
 @media (prefers-reduced-motion:reduce){.khint,.kyay{animation:none}}
+/* slide */
+#sboard{flex:1;display:grid;place-items:center;min-height:0;touch-action:none}
+#sboard svg{width:100%;height:100%;max-height:100%;display:block;overflow:visible}
+.spc{cursor:grab}.spc.snap,.spc.out{transition:transform .18s ease-out}.spc.out{transition:transform .6s ease-in}
+.spc.lift>g{filter:drop-shadow(0 6px 4px rgba(0,0,0,.3))}
+.spc.hl>g{animation:shl .7s infinite}@keyframes shl{50%{opacity:.6}}
+.sarrow{animation:sar .7s infinite;pointer-events:none}@keyframes sar{50%{opacity:.4}}
+.sbar{display:flex;align-items:center;justify-content:center;gap:10px}
+.smv{display:flex;align-items:center;gap:8px;background:#fff;border-radius:24px;height:52px;padding:0 18px;font-weight:800;font-size:22px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.smv b{font-size:30px;margin-top:4px}
+.sst{display:flex;gap:2px;height:16px}.sst i{width:14px;height:14px;background:#d9cfae;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}.sst i.on{background:#ffb800}
+.lvls.s5{grid-template-columns:repeat(4,minmax(0,1fr))}.lvls.s5 .lv{min-height:74px}
+#swst{display:flex;gap:6px}#swst svg{width:56px;height:56px}
+#splay .stage{display:flex;flex-direction:column;padding:10px;background:#fff6dd}
+@media (prefers-reduced-motion:reduce){.spc.hl>g,.sarrow{animation:none}}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
 @media (prefers-reduced-motion:reduce){.yay,.no{animation:none}}
 @media (min-aspect-ratio:4/3){.cards{grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,1000px)}.card:last-child:nth-child(odd){grid-column:auto;flex-direction:column}}
@@ -238,6 +253,10 @@ button:focus-visible{outline:4px solid #2f7be0;outline-offset:3px}
     <button class="card" data-go="cats" data-say="Cat hunt!" style="--c:#ff9a3c" aria-label="Cat hunt">
       <svg viewBox="-45 -60 90 95"><path d="M-27 -14L-22 -50L-3 -27ZM27 -14L22 -50L3 -27Z" fill="#a3abb5" stroke="#2b2b2b" stroke-width="5" stroke-linejoin="round"/><ellipse rx="31" ry="27" fill="#a3abb5" stroke="#2b2b2b" stroke-width="5"/><ellipse cx="-11" cy="-3" rx="7" ry="8" fill="#2b2b2b"/><ellipse cx="11" cy="-3" rx="7" ry="8" fill="#2b2b2b"/><path d="M-5 7h10l-5 6Z" fill="#ff7aa2"/></svg>
       <b>Cats</b>
+    </button>
+    <button class="card" data-go="slide" data-say="Cat slide!" style="--c:#3cb94e" aria-label="Cat slide">
+      <svg viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="12" fill="#f3d9a4" stroke="#2b2b2b" stroke-width="4"/><rect x="10" y="38" width="52" height="24" rx="12" fill="#ff9a3c" stroke="#2b2b2b" stroke-width="4"/><rect x="66" y="10" width="24" height="52" rx="6" fill="#d9a467" stroke="#2b2b2b" stroke-width="4"/><rect x="10" y="68" width="52" height="24" rx="12" fill="#7fb4ff" stroke="#2b2b2b" stroke-width="4"/><path d="M78 70v20M70 82l8 8 8-8" fill="none" stroke="#3cb94e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <b>Slide</b>
     </button>
     <button class="card" data-go="tog" data-say="Paint together!" style="--c:#ff6eb4" aria-label="Paint together">
       <svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-width="8"><rect x="6" y="18" width="88" height="64" rx="10" fill="#fff" stroke="#2b2b2b" stroke-width="4"/><path d="M18 64c10-24 20-24 30-8" stroke="#2f7be0"/><path d="M52 34c10 20 20 24 32 8" stroke="#ea3f3a"/></svg>
@@ -438,6 +457,37 @@ button:focus-visible{outline:4px solid #2f7be0;outline-offset:3px}
   </div>
 </section>
 
+<section id="slide" class="scr">
+  <div class="top">
+    <button class="rb home" aria-label="Home"><svg viewBox="0 0 32 32"><path d="M5 15 16 5l11 10M8 13v14h16V13"/></svg></button>
+    <div class="badge"><span>Cat Slide</span></div>
+  </div>
+  <div class="rl">
+    <div class="tro"><span id="sprog"></span></div>
+    <div class="lvls s5" id="slvls"></div>
+  </div>
+</section>
+
+<section id="splay" class="scr">
+  <div class="top">
+    <button class="rb" id="sBack" aria-label="Back to puzzles"><svg viewBox="0 0 32 32"><path d="M20 6 10 16l10 10"/></svg></button>
+    <div class="badge"><span id="slab">Puzzle 1</span></div>
+    <button class="rb" id="shintb" aria-label="Show me a move"><svg viewBox="0 0 32 32"><path d="M16 4a8 8 0 0 0-5 14v4h10v-4a8 8 0 0 0-5-14ZM12 26h8"/></svg></button>
+  </div>
+  <div class="stage"><div id="sboard"></div>
+    <div class="win" id="swin">
+      <div id="swst"></div><b>Nom nom!</b>
+      <div class="row"><button class="big sm" id="snext" style="--c:#3cb94e">Next puzzle</button><button class="big sm" id="sagain" style="--c:#ff8c1a">Again</button></div>
+      <div class="row"><button class="big sm" id="smap" style="--c:#2f7be0">All puzzles</button></div>
+    </div>
+  </div>
+  <div class="sbar">
+    <button class="rb" id="sundo" aria-label="Undo"><svg viewBox="0 0 32 32"><path d="M11 8 5 14l6 6M5 14h14a7 7 0 0 1 0 14h-4"/></svg></button>
+    <div class="smv">Moves <b id="smv">0</b></div>
+    <button class="rb" id="sreset" aria-label="Start over"><svg viewBox="0 0 32 32"><path d="M26 16a10 10 0 1 1-3-7M26 5v6h-6"/></svg></button>
+  </div>
+</section>
+
 <canvas id="fx"></canvas>
 <script async src="peerjs.min.js"></script>
 
@@ -480,7 +530,7 @@ function tick(){fc.clearRect(0,0,fx.width,fx.height);const d=devicePixelRatio||1
 
 /* ---------- logo + navigation ---------- */
 $('#logo').innerHTML=[...'Color Fun!'].map((ch,i)=>ch===' '?' ':`<span style="color:${COLORS[i%8][1]}">${ch}</span>`).join('');
-function go(id){if(id!=='rgo')rStop();if(id==='race')rHub();if(id==='rfree')rLobby();if(id==='garage')gDraw();if(id==='cats')cPick();if(id!=='tpaint')tLeave();if(id==='tog')drawJoin();document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));
+function go(id){if(id!=='rgo')rStop();if(id==='race')rHub();if(id==='rfree')rLobby();if(id==='garage')gDraw();if(id==='cats')cPick();if(id==='slide')sMap();if(id!=='tpaint')tLeave();if(id==='tog')drawJoin();document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));
   if(id==='color')showPic(true);if(id==='find'){stars=0;drawStars();round()}if(id==='paint')sizePad();
   if(id==='count'){cStars=0;$('#cstars').innerHTML=starRow(0);cRound()}if(id==='spell'){sStars=0;$('#sstars').innerHTML=starRow(0);sRound()}}
 document.querySelectorAll('.card').forEach(b=>b.addEventListener('click',()=>{audio();pop();say(b.dataset.say);go(b.dataset.go)}));
@@ -1199,6 +1249,78 @@ $('#kRooms').addEventListener('click',()=>{pop();go('cats')});
 function confettiAt(x,y,c){const d=devicePixelRatio||1;fx.width=innerWidth*d;fx.height=innerHeight*d;
   for(let i=0;i<34;i++)parts.push({x:x*d,y:y*d,vx:(Math.random()-.5)*14*d,vy:(-Math.random()*12-3)*d,s:(5+Math.random()*6)*d,c:i%3?c:'#ffd21f',r:Math.random()*6,life:50+Math.random()*25});
   if(!fxOn){fxOn=true;requestAnimationFrame(tick)}}
+
+/* ---------- cat slide ---------- */
+const SLV=[[1,[[2,0,2,1],[3,3,2,1]]],[1,[[2,0,2,1],[4,1,2,1]]],[2,[[2,0,2,1],[1,3,2,0]]],[2,[[2,0,2,1],[1,2,2,0]]],[3,[[2,0,2,1],[1,4,2,0],[1,3,2,0]]],[3,[[2,0,2,1],[2,4,2,0],[1,2,2,0]]],[4,[[2,0,2,1],[2,4,2,0],[1,2,2,0],[1,3,2,0]]],[4,[[2,0,2,1],[1,2,2,0],[2,4,2,0],[1,3,2,0]]],[5,[[2,0,2,1],[2,2,2,0],[3,4,2,0],[2,3,2,0],[1,3,2,1],[0,1,2,1],[4,1,3,1],[0,3,2,1],[3,0,2,1],[1,0,2,1]]],[5,[[2,0,2,1],[0,1,2,0],[2,3,2,0],[2,2,2,0],[0,0,2,0],[4,3,2,1],[0,4,2,0],[0,2,2,0],[3,0,2,1],[2,4,2,0]]],[6,[[2,0,2,1],[0,4,2,0],[3,1,3,1],[3,0,2,0],[0,2,2,0],[4,3,2,1],[0,1,2,0],[2,4,2,0],[4,1,2,1],[0,3,2,0]]],[7,[[2,0,2,1],[3,0,2,1],[4,2,3,1],[0,4,2,0],[1,2,2,1],[2,3,2,0],[0,2,2,1],[0,1,2,0],[2,2,2,0],[0,0,2,0]]],[8,[[2,0,2,1],[3,4,2,0],[1,2,2,0],[0,1,2,1],[2,3,2,0],[4,1,2,1],[3,1,2,1],[1,4,2,0],[1,0,2,1],[0,3,2,1]]],[9,[[2,1,2,1],[1,4,2,0],[3,2,2,1],[0,0,2,1],[3,4,2,0],[4,1,3,1],[1,3,2,0],[1,0,3,1],[2,0,3,0],[0,3,2,1]]],[10,[[2,1,2,1],[1,0,2,1],[0,1,2,1],[1,4,2,0],[3,2,2,0],[4,3,2,1],[2,0,2,0],[2,3,2,0],[1,2,2,1],[0,3,2,1]]],[11,[[2,0,2,1],[3,0,2,0],[1,1,2,1],[0,2,2,1],[4,1,3,1],[0,4,2,0],[3,3,2,1],[1,3,2,0],[0,0,2,1],[2,2,2,0]]],[12,[[2,0,2,1],[0,3,2,1],[2,2,2,0],[2,4,2,0],[0,2,2,0],[0,1,2,0],[3,3,2,0],[3,0,2,0],[1,3,2,1],[4,1,2,1]]],[13,[[2,0,2,1],[2,2,2,0],[4,1,2,1],[0,0,2,1],[1,2,3,1],[3,0,2,0],[3,3,2,0],[2,4,2,0],[0,3,2,1]]],[14,[[2,0,2,1],[0,4,2,0],[3,2,2,1],[2,4,2,0],[0,1,2,1],[0,0,2,0],[4,2,2,1],[0,3,2,0],[3,1,2,0],[1,2,2,0]]],[15,[[2,0,2,1],[2,3,2,0],[0,1,2,1],[1,2,2,0],[0,0,2,0],[4,1,2,1],[0,4,2,0],[3,0,3,1],[2,4,2,0]]]];
+const SN=5,SC=100,SER=2;
+let SS={lvl:0,stars:{}};try{const s=JSON.parse(localStorage.getItem('colorfun-slide')||'null');if(s&&typeof s.lvl==='number'){SS.lvl=Math.max(0,Math.min(SLV.length-1,s.lvl|0));if(s.stars&&typeof s.stars==='object')SS.stars=s.stars}}catch(e){}
+const sSave=()=>{try{localStorage.setItem('colorfun-slide',JSON.stringify(SS))}catch(e){}};
+const SCOL=['#7fb4ff','#ff9ccf','#b28cff','#a3abb5','#3a3a3a','#9a6a3a','#ffffff'];
+let sLi=0,sP=[],sMoves=0,sHist=[],sWon=false,sDrag=null;
+function sStarsFor(m,best){return m<=best?3:m<=best+3?2:1}
+function sMap(){const n=Object.keys(SS.stars).length;$('#sprog').textContent=`${n} of ${SLV.length} puzzles solved`;
+  $('#slvls').innerHTML=SLV.map((L,i)=>{const lock=i>SS.lvl,st=SS.stars[i]||0;
+    return `<button class="lv${lock?' lock':''}${st?' won':''}${i===SS.lvl&&!st?' cur':''}" data-i="${i}"><b>${i+1}</b><span class="sst">${lock?'':[0,1,2].map(k=>`<i class="${k<st?'on':''}"></i>`).join('')}</span>${lock?LOCK_SM:''}</button>`}).join('')}
+$('#slvls').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b)return;const i=+b.dataset.i;
+  if(i>SS.lvl){boop();say('Solve more puzzles to open this one!');return}audio();sLi=i;go('splay');sStart()});
+function sCells(p,r=p[0],c=p[1]){const o=[];for(let k=0;k<p[2];k++)o.push(p[3]?[r,c+k]:[r+k,c]);return o}
+function sOcc(ps,skip){const g=new Set();ps.forEach((p,i)=>{if(i!==skip)sCells(p).forEach(([r,c])=>g.add(r*SN+c))});return g}
+function sRange(ps,i){const p=ps[i],g=sOcc(ps,i);let lo=0,hi=0;const ok=d=>{const r=p[0]+(p[3]?0:d),c=p[1]+(p[3]?d:0);
+    if(r<0||c<0||(p[3]?c+p[2]>SN:r+p[2]>SN))return false;return sCells(p,r,c).every(([a,b])=>!g.has(a*SN+b))};
+  while(ok(lo-1))lo--;while(ok(hi+1))hi++;return[lo,hi]}
+function sSolved(ps){return ps[0][1]+ps[0][2]===SN&&sRange(ps,0)[1]===0}
+/* hint: breadth-first search for the shortest path, return its first move */
+function sNext(ps){const key=s=>s.map(p=>p[0]+','+p[1]).join('|'),start=ps.map(p=>p.slice());const seen=new Map([[key(start),null]]);let q=[start];
+  while(q.length){const nq=[];for(const st of q){if(st[0][1]+st[0][2]===SN){let k=key(st),mv=null;while(seen.get(k)){const v=seen.get(k);mv=v.m;k=v.from}return mv}
+      for(let i=0;i<st.length;i++){const[lo,hi]=sRange(st,i);for(let d=lo;d<=hi;d++){if(!d)continue;const ns=st.map(p=>p.slice());if(st[i][3])ns[i][1]+=d;else ns[i][0]+=d;
+        const k=key(ns);if(!seen.has(k)){seen.set(k,{from:key(st),m:{i,d}});nq.push(ns)}}}}q=nq}return null}
+const SK='stroke="#2b2b2b" stroke-width="5" stroke-linejoin="round"';
+function sPieceSVG(p,i){const w=(p[3]?p[2]:1)*SC-12,h=(p[3]?1:p[2])*SC-12;
+  if(i===0){return `<g transform="translate(6 6)">${kl(`M14 ${h/2}q-30 -10 -10 -40`,14)}${kl(`M14 ${h/2}q-30 -10 -10 -40`,7,'#ff9a3c')}<rect x="8" y="14" width="${w-60}" height="${h-28}" rx="34" fill="#ff9a3c" ${SK}/>
+    ${kl(`M50 18v18M80 18v22M110 18v18`,6,'#e07a2a')}<g transform="translate(${w-48} ${h/2}) scale(1.15)">${catHead('#ff9a3c')}</g></g>`}
+  const box=i%3===2;
+  if(box)return `<g transform="translate(6 6)"><rect width="${w}" height="${h}" rx="8" fill="#d9a467" ${SK}/>${p[3]?`<rect x="0" y="${h/2-10}" width="${w}" height="20" fill="#f3d9a4"/>`:`<rect x="${w/2-10}" y="0" width="20" height="${h}" fill="#f3d9a4"/>`}<rect width="${w}" height="${h}" rx="8" fill="none" ${SK}/></g>`;
+  const f=SCOL[i%SCOL.length];
+  if(p[3])return `<g transform="translate(6 6)"><rect x="6" y="12" width="${w-50}" height="${h-24}" rx="34" fill="${f}" ${SK}/>${kl(`M20 ${h-14}q-24 0 -10 -22`,7)}<g transform="translate(${w-44} ${h/2}) scale(1.05)">${catHead(f,true)}</g></g>`;
+  return `<g transform="translate(6 6)"><rect x="12" y="50" width="${w-24}" height="${h-56}" rx="34" fill="${f}" ${SK}/><g transform="translate(${w/2} 42) scale(1.05)">${catHead(f,true)}</g><text x="${w/2+26}" y="10" font-size="28" font-weight="800" fill="#2b2b2b" font-family="sans-serif">z</text></g>`}
+function sDraw(){const b=`<rect x="-14" y="-14" width="${SN*SC+28}" height="${SN*SC+28}" rx="26" fill="#a86a3a" ${SK}/><rect width="${SN*SC}" height="${SN*SC}" rx="12" fill="#f3d9a4"/>`+
+    [...Array(SN*SN)].map((_,k)=>`<rect x="${(k%SN)*SC+4}" y="${(k/SN|0)*SC+4}" width="${SC-8}" height="${SC-8}" rx="12" fill="${(k%SN+(k/SN|0))%2?'#ecd0a2':'#f6e2bd'}"/>`).join('')+
+    `<rect x="${SN*SC-4}" y="${SER*SC+4}" width="40" height="${SC-8}" fill="#f3d9a4"/><path d="M${SN*SC+8} ${SER*SC+18}l16 22l-16 22" fill="none" stroke="#3cb94e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`+
+    `<g transform="translate(${SN*SC+66} ${SER*SC+72}) scale(.62)"><path d="M-46 -10h92l-12 34h-68Z" fill="#2f7be0" ${SK}/><ellipse cy="-10" rx="46" ry="12" fill="#7fb4ff" ${SK}/><path d="M-22 -18q14-14 30 0q-16 14-30 0ZM8 -18l12-9v18Z" fill="#ff8c1a" stroke="#2b2b2b" stroke-width="3"/></g>`;
+  $('#sboard').innerHTML=`<svg viewBox="-18 -18 ${SN*SC+118} ${SN*SC+36}"><g>${b}</g><g id="spcs">${sP.map((p,i)=>`<g class="spc${i?'':' hero'}" data-i="${i}" transform="translate(${p[1]*SC} ${p[0]*SC})">${sPieceSVG(p,i)}</g>`).join('')}</g><g id="sarw"></g></svg>`;
+  $('#smv').textContent=sMoves;$('#sundo').classList.toggle('off',!sHist.length)}
+let sTok=0;function sStart(){sTok++;sP=SLV[sLi][1].map(p=>p.slice());sMoves=0;sHist=[];sWon=false;$('#swin').classList.remove('on');$('#slab').textContent=`Puzzle ${sLi+1}`;sDraw();
+  say(sLi===0?'Help orange cat get to the fish! Slide the cat to the green arrow!':sLi<4?'Slide the other cats and boxes out of the way!':`Puzzle ${sLi+1}!`)}
+const sSvgPt=e=>{const sv=$('#sboard svg'),pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(sv.getScreenCTM().inverse())};
+$('#sboard').addEventListener('pointerdown',e=>{if(sWon)return;const g=e.target.closest('.spc');if(!g)return;e.preventDefault();const i=+g.dataset.i,p=sP[i],pt=sSvgPt(e);
+  try{$('#sboard').setPointerCapture(e.pointerId)}catch(_){}sClearHint();
+  sDrag={i,g,id:e.pointerId,x0:pt.x,y0:pt.y,rng:sRange(sP,i),off:0};g.classList.add('lift');tone(420,520,.06,'sine',.1)});
+$('#sboard').addEventListener('pointermove',e=>{if(!sDrag||e.pointerId!==sDrag.id)return;const p=sP[sDrag.i],pt=sSvgPt(e);
+  let o=(p[3]?pt.x-sDrag.x0:pt.y-sDrag.y0)/SC;o=Math.max(sDrag.rng[0]-.08,Math.min(sDrag.rng[1]+.08,o));sDrag.off=o;
+  const x=p[1]*SC+(p[3]?o*SC:0),y=p[0]*SC+(p[3]?0:o*SC);sDrag.g.setAttribute('transform',`translate(${x} ${y})`)});
+function sEnd(e){if(!sDrag||e.pointerId!==sDrag.id)return;const d=sDrag,p=sP[d.i];d.g.classList.remove('lift');sDrag=null;
+  const s=Math.max(d.rng[0],Math.min(d.rng[1],Math.round(d.off)));
+  if(s){sHist.push(sP.map(q=>q.slice()));if(p[3])p[1]+=s;else p[0]+=s;sMoves++;tone(300,240,.09,'triangle',.18)}
+  d.g.classList.add('snap');d.g.setAttribute('transform',`translate(${p[1]*SC} ${p[0]*SC})`);setTimeout(()=>d.g.classList.remove('snap'),200);
+  $('#smv').textContent=sMoves;$('#sundo').classList.toggle('off',!sHist.length);
+  if(sSolved(sP))sWin();else if(d.i===0&&s===0&&Math.abs(d.off)>.3){say('Something is in the way!')}}
+$('#sboard').addEventListener('pointerup',sEnd);$('#sboard').addEventListener('pointercancel',sEnd);
+function sWin(){sWon=true;const best=SLV[sLi][0],st=sStarsFor(sMoves,best);SS.stars[sLi]=Math.max(SS.stars[sLi]||0,st);SS.lvl=Math.max(SS.lvl,Math.min(SLV.length-1,sLi+1));sSave();
+  const h=$('#spcs .hero');h.classList.add('out');h.setAttribute('transform',`translate(${SN*SC+20} ${sP[0][0]*SC})`);
+  const tk=sTok;setTimeout(()=>{if(tk!==sTok||!sWon)return;tone(700,900,.1,'square',.08);tone(700,900,.1,'square',.08,.18);tone(700,900,.12,'square',.08,.36);chime();confetti();
+    $('#swst').innerHTML=[0,1,2].map(k=>starSvg(k<st)).join('');$('#swin').classList.add('on');$('#snext').style.display=sLi<SLV.length-1?'':'none';
+    say(`Nom nom nom! You did it in ${sMoves} ${sMoves===1?'move':'moves'}!${st===3?' Three stars!':''}`)},650)}
+function sClearHint(){const g=$('#sarw');if(g)g.innerHTML='';document.querySelectorAll('.spc.hl').forEach(x=>x.classList.remove('hl'))}
+$('#shintb').addEventListener('click',()=>{if(sWon)return;sClearHint();const m=sNext(sP);if(!m)return;const p=sP[m.i],g=document.querySelector(`.spc[data-i="${m.i}"]`);g.classList.add('hl');
+  const cx=p[1]*SC+(p[3]?p[2]:1)*SC/2,cy=p[0]*SC+(p[3]?1:p[2])*SC/2,dx=p[3]?Math.sign(m.d):0,dy=p[3]?0:Math.sign(m.d),L=70;
+  $('#sarw').innerHTML=`<g class="sarrow" transform="translate(${cx} ${cy}) rotate(${Math.atan2(dy,dx)*180/Math.PI})"><path d="M-10 -16h${L-30}v-18l34 34-34 34v-18h-${L-30}Z" fill="#ffd21f" ${SK}/></g>`;
+  pop();say(`Slide this one ${dx>0?'right':dx<0?'left':dy>0?'down':'up'}!`)});
+$('#sundo').addEventListener('click',()=>{if(!sHist.length||sWon)return;sP=sHist.pop();sMoves=Math.max(0,sMoves-1);sDraw();tone(500,350,.1)});
+$('#sreset').addEventListener('click',()=>{pop();sStart()});
+$('#sBack').addEventListener('click',()=>{pop();go('slide')});
+$('#snext').addEventListener('click',()=>{pop();sLi++;sStart()});
+$('#sagain').addEventListener('click',()=>{pop();sStart()});
+$('#smap').addEventListener('click',()=>{pop();go('slide')});
 
 /* ---------- finger paint ---------- */
 const pad=$('#pad'),px=pad.getContext('2d'),wrap=$('#padwrap');const pens=new Map();let hue=0;
